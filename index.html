@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+  <title>Orbit</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div id="app" class="app-shell">
+
+<!-- ══════════════════════════════════════
+     AUTH
+══════════════════════════════════════ -->
+<div id="page-auth" class="page active">
+  <div class="auth-space-bg">
+    <div class="star-field" id="star-field"></div>
+    <div class="aurora"></div>
+    <div class="orbit-ring r1"></div>
+    <div class="orbit-ring r2"></div>
+    <div class="orbit-ring r3"></div>
+    <div class="planet p1"></div>
+    <div class="planet p2"></div>
+    <div class="shooting-star s1"></div>
+    <div class="shooting-star s2"></div>
+  </div>
+
+  <div class="auth-logo-area">
+    <div class="auth-planet-icon">
+      <i class="fa-solid fa-circle-dot"></i>
+      <div class="planet-ring"></div>
+    </div>
+    <h1 class="auth-wordmark">Orbit</h1>
+    <p class="auth-tagline">Where the worlds align</p>
+  </div>
+
+  <div class="auth-panel">
+    <div class="auth-tabs">
+      <button class="atab active" id="atab-login"  onclick="LB.authTab('login')">Log In</button>
+      <button class="atab"        id="atab-signup" onclick="LB.authTab('signup-1')">Sign Up</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="aform-login" class="aform active">
+      <div class="fg">
+        <label class="fl">Username or Email</label>
+        <div class="fw"><i class="fa-solid fa-at fi"></i>
+          <input id="li-user" class="fin" type="text" placeholder="username or email" autocomplete="off" spellcheck="false"/>
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fl">Password</label>
+        <div class="fw"><i class="fa-solid fa-lock fi"></i>
+          <input id="li-pass" class="fin" type="password" placeholder="••••••••"/>
+          <button class="feye" onclick="LB.toggleEye('li-pass',this)" tabindex="-1"><i class="fa-solid fa-eye"></i></button>
+        </div>
+      </div>
+      <p id="li-err" class="ferr hidden"></p>
+      <button class="btn-primary btn-full" onclick="LB.login()">Log In <i class="fa-solid fa-arrow-right"></i></button>
+      <button class="btn-link" onclick="LB.openForgotPassword()">Forgot password?</button>
+      <p class="auth-foot">No account? <a onclick="LB.authTab('signup-1')">Sign up free</a></p>
+    </div>
+
+    <!-- SIGNUP STEP 1 -->
+    <div id="aform-signup-1" class="aform">
+      <div class="step-indicator">
+        <div class="step-item active"><span class="step-num">1</span><span class="step-lbl">Account</span></div>
+        <div class="step-line"></div>
+        <div class="step-item"><span class="step-num">2</span><span class="step-lbl">Profile</span></div>
+      </div>
+      <div class="fg">
+        <label class="fl">Username <small class="fh">(unique · no spaces)</small></label>
+        <div class="fw"><i class="fa-solid fa-at fi"></i>
+          <input id="su1-user" class="fin" type="text" placeholder="your_username" autocomplete="off"
+                 spellcheck="false" oninput="LB.liveCheckUN(this,'su1-icon','su1-hint')"/>
+          <span id="su1-icon" class="fcheck"></span>
+        </div>
+        <p id="su1-hint" class="fhint-msg"></p>
+      </div>
+      <div class="fg">
+        <label class="fl">Email Address <small class="fh">(required)</small></label>
+        <div class="fw"><i class="fa-solid fa-envelope fi"></i>
+          <input id="su1-email" class="fin" type="email" placeholder="you@example.com" autocomplete="off"/>
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fl">Phone Number <small class="fh">(required)</small></label>
+        <div class="fw"><i class="fa-solid fa-phone fi"></i>
+          <input id="su1-phone" class="fin" type="tel" placeholder="+1 234 567 8900"/>
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fl">Password <small class="fh">(min 6 chars)</small></label>
+        <div class="fw"><i class="fa-solid fa-lock fi"></i>
+          <input id="su1-pass" class="fin" type="password" placeholder="Create password"/>
+          <button class="feye" onclick="LB.toggleEye('su1-pass',this)" tabindex="-1"><i class="fa-solid fa-eye"></i></button>
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fl">Confirm Password</label>
+        <div class="fw"><i class="fa-solid fa-lock fi"></i>
+          <input id="su1-pass2" class="fin" type="password" placeholder="Re-enter password"/>
+        </div>
+      </div>
+      <p id="su1-err" class="ferr hidden"></p>
+      <button class="btn-primary btn-full" onclick="LB.signupStep1()">Continue <i class="fa-solid fa-arrow-right"></i></button>
+      <p class="auth-foot">Have an account? <a onclick="LB.authTab('login')">Log in</a></p>
+    </div>
+
+    <!-- SIGNUP STEP 2 -->
+    <div id="aform-signup-2" class="aform">
+      <div class="step-indicator">
+        <div class="step-item done"><span class="step-num"><i class="fa-solid fa-check"></i></span><span class="step-lbl">Account</span></div>
+        <div class="step-line active"></div>
+        <div class="step-item active"><span class="step-num">2</span><span class="step-lbl">Profile</span></div>
+      </div>
+      <div class="su2-av-wrap" onclick="document.getElementById('su2-pic').click()">
+        <img id="su2-av-img" class="su2-av-img hidden" src="" alt=""/>
+        <div id="su2-av-ph" class="su2-av-ph"><i class="fa-solid fa-camera"></i><span>Add Photo</span></div>
+        <input id="su2-pic" type="file" accept="image/*" style="display:none" onchange="LB.su2Preview(event)"/>
+      </div>
+      <div class="fg">
+        <label class="fl">Full Name <small class="fh">(required)</small></label>
+        <div class="fw"><i class="fa-solid fa-user fi"></i>
+          <input id="su2-name" class="fin" type="text" placeholder="Your display name" autocomplete="off"/>
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fl">Bio <small class="fh">(optional · 150 chars)</small></label>
+        <div class="fw fw-ta"><i class="fa-solid fa-pen fi" style="top:13px"></i>
+          <textarea id="su2-bio" class="fin fta" placeholder="A little about you…" rows="2" maxlength="150"></textarea>
+        </div>
+      </div>
+      <p id="su2-err" class="ferr hidden"></p>
+      <button class="btn-primary btn-full" onclick="LB.signupStep2()">Launch Account <i class="fa-solid fa-rocket"></i></button>
+      <button class="btn-ghost btn-full" style="margin-top:8px" onclick="LB.authTab('signup-1')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     HOME FEED
+══════════════════════════════════════ -->
+<div id="page-home" class="page">
+  <div class="full-scroll" id="home-scroll">
+    <div class="topbar">
+      <div class="topbar-brand">
+        <div class="topbar-orbit-icon"><i class="fa-solid fa-circle-dot"></i></div>
+        <span class="topbar-name">Orbit</span>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn pos-rel" onclick="LB.navTo('page-notifications')">
+          <i class="fa-regular fa-bell"></i>
+          <span id="notif-badge" class="nbadge hidden">0</span>
+        </button>
+        <button class="icon-btn" onclick="LB.navTo('page-messages')">
+          <i class="fa-regular fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="feed-tabs">
+      <button class="feed-tab active" onclick="LB.setFeedTab(this,'all')">For You</button>
+      <button class="feed-tab" onclick="LB.setFeedTab(this,'friends')">Friends</button>
+    </div>
+
+    <div class="stories-row" id="stories-row"></div>
+
+    <div id="home-feed">
+      <div id="feed-empty" class="empty-box hidden">
+        <div class="empty-planet"><i class="fa-solid fa-circle-dot"></i></div>
+        <h3>Your orbit is empty</h3>
+        <p>Add friends to fill your feed</p>
+        <button class="btn-primary btn-sm" onclick="LB.navTo('page-search')">Explore</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     SEARCH / DISCOVER
+══════════════════════════════════════ -->
+<div id="page-search" class="page">
+  <div class="inner-topbar">
+    <h2 class="inner-title-lg">Discover</h2>
+    <button class="icon-btn" onclick="LB.focusSearch()"><i class="fa-solid fa-magnifying-glass"></i></button>
+  </div>
+  <div class="sbar-wrap">
+    <div class="sbar-inner">
+      <i class="fa-solid fa-magnifying-glass sbar-ico"></i>
+      <input id="search-input" class="sbar-input" type="text" placeholder="Search people by username…"
+             autocomplete="off" spellcheck="false" oninput="LB.doSearch(this.value)"/>
+      <button id="sbar-clear" class="sbar-clear hidden" onclick="LB.clearSearch()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  </div>
+  <div id="search-results" class="search-results hidden"></div>
+  <div id="discover-content" class="discover-content">
+    <div class="disc-tabs" id="disc-tab-row">
+      <button class="dtab active" data-tab="popular" onclick="LB.discTab(this,'popular')">Popular</button>
+      <button class="dtab" data-tab="latest"  onclick="LB.discTab(this,'latest')">Latest</button>
+      <button class="dtab" data-tab="friends" onclick="LB.discTab(this,'friends')">Friends</button>
+    </div>
+    <div class="disc-grid" id="disc-grid"></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     CREATE POST
+══════════════════════════════════════ -->
+<div id="page-create-post" class="page">
+  <div class="inner-topbar">
+    <button class="icon-btn" onclick="LB.goBack()"><i class="fa-solid fa-xmark"></i></button>
+    <span class="inner-title">New Post</span>
+    <button class="btn-primary-sm" onclick="LB.submitPost()">Share</button>
+  </div>
+  <div class="cp-scroll">
+    <div class="cp-img-zone" id="cp-zone" onclick="document.getElementById('cp-file').click()">
+      <input id="cp-file" type="file" accept="image/*" style="display:none" onchange="LB.cpPreview(event)"/>
+      <img id="cp-preview" class="cp-preview hidden" alt=""/>
+      <div id="cp-ph" class="cp-ph"><i class="fa-solid fa-camera-retro"></i><p>Tap to add a photo</p></div>
+      <div id="cp-change" class="cp-change hidden"><i class="fa-solid fa-arrows-rotate"></i> Change</div>
+    </div>
+    <div class="cp-cap-row">
+      <img id="cp-uav" class="cp-uav" src="" alt=""/>
+      <div class="cp-cap-right">
+        <span id="cp-uname" class="cp-uname"></span>
+        <textarea id="cp-cap" class="cp-cap-area" placeholder="Write a caption…" rows="3"
+                  oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea>
+      </div>
+    </div>
+    <div class="cp-section">
+      <p class="cp-sec-label"><i class="fa-solid fa-face-smile"></i> Feeling</p>
+      <div class="mchips" id="mood-chips">
+        <button class="mchip active" data-mood="💕 Loving"      onclick="LB.selectMood(this)">💕 Loving</button>
+        <button class="mchip"        data-mood="😊 Happy"       onclick="LB.selectMood(this)">😊 Happy</button>
+        <button class="mchip"        data-mood="🥺 Missing You" onclick="LB.selectMood(this)">🥺 Missing You</button>
+        <button class="mchip"        data-mood="🌙 Dreamy"      onclick="LB.selectMood(this)">🌙 Dreamy</button>
+        <button class="mchip"        data-mood="🚀 Excited"     onclick="LB.selectMood(this)">🚀 Excited</button>
+        <button class="mchip"        data-mood="✨ Blessed"     onclick="LB.selectMood(this)">✨ Blessed</button>
+        <button class="mchip"        data-mood="🪐 Floating"    onclick="LB.selectMood(this)">🪐 Floating</button>
+      </div>
+    </div>
+    <div class="cp-section">
+      <button class="cp-loc-row" onclick="LB.pickLocation()">
+        <i class="fa-solid fa-location-dot"></i>
+        <span id="cp-loc-label">Add Location</span>
+        <i class="fa-solid fa-chevron-right cp-loc-arrow"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     NOTIFICATIONS
+══════════════════════════════════════ -->
+<div id="page-notifications" class="page">
+  <div class="inner-topbar">
+    <button class="icon-btn" onclick="LB.goBack()"><i class="fa-solid fa-arrow-left"></i></button>
+    <span class="inner-title">Notifications</span>
+    <span style="width:40px"></span>
+  </div>
+  <div class="scroll-area" id="notif-list">
+    <div id="notif-empty" class="empty-box">
+      <div class="empty-planet"><i class="fa-solid fa-bell-slash"></i></div>
+      <h3>All caught up!</h3>
+      <p>No new notifications</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     OWN PROFILE — card layout
+══════════════════════════════════════ -->
+<div id="page-profile" class="page">
+  <div class="inner-topbar">
+    <span style="width:40px"></span>
+    <span id="pp-hdr-username" class="inner-title">Profile</span>
+    <button class="icon-btn" onclick="LB.openSettings()"><i class="fa-solid fa-bars"></i></button>
+  </div>
+  <div class="scroll-area" id="profile-scroll">
+
+    <div class="profile-card">
+      <div class="pp-hero">
+        <div class="pp-av-wrap" onclick="document.getElementById('pp-pic').click()">
+          <img id="pp-avatar" class="pp-av-img" src="" alt=""/>
+          <div class="pp-av-plus"><i class="fa-solid fa-plus"></i></div>
+          <input id="pp-pic" type="file" accept="image/*" style="display:none" onchange="LB.updateAvatar(event)"/>
+        </div>
+        <div class="pp-stats">
+          <div class="pp-stat-item"><span id="pp-stat-posts"   class="pp-stat-num">0</span><span class="pp-stat-lbl">Posts</span></div>
+          <div class="pp-stat-item"><span id="pp-stat-friends" class="pp-stat-num">0</span><span class="pp-stat-lbl">Friends</span></div>
+          <div class="pp-stat-item"><span id="pp-stat-likes"   class="pp-stat-num">0</span><span class="pp-stat-lbl">Likes</span></div>
+        </div>
+      </div>
+      <div class="pp-bio-block">
+        <div class="pp-name-row">
+          <span id="pp-fullname"  class="pp-fullname"></span>
+          <span id="pp-verified" class="verified-badge hidden">
+            <svg viewBox="0 0 24 24" width="15" height="15" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L14.5 4.5L18 3.5L18.5 7L22 8.5L20.5 12L22 15.5L18.5 17L18 20.5L14.5 19.5L12 22L9.5 19.5L6 20.5L5.5 17L2 15.5L3.5 12L2 8.5L5.5 7L6 3.5L9.5 4.5Z" fill="#0095F6"/>
+              <path d="M8.5 12.4L10.8 14.7L15.5 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+          </span>
+        </div>
+        <p id="pp-username-sub" class="pp-usub"></p>
+        <p id="pp-bio-text"     class="pp-bio"></p>
+        <button class="btn-outline-full" onclick="LB.goTo('page-edit-profile')">Edit Profile</button>
+      </div>
+    </div>
+
+    <div class="pp-tabs">
+      <button class="pptab active" id="pptab-posts" onclick="LB.ppTab('posts',this)"><i class="fa-solid fa-table-cells-large"></i></button>
+      <button class="pptab" id="pptab-saved"        onclick="LB.ppTab('saved',this)"><i class="fa-regular fa-bookmark"></i></button>
+      <button class="pptab" id="pptab-liked"        onclick="LB.ppTab('liked',this)"><i class="fa-regular fa-heart"></i></button>
+    </div>
+    <div class="post-grid" id="pp-grid">
+      <div id="pp-grid-empty" class="grid-empty hidden"><i class="fa-regular fa-image"></i><p>No posts yet</p></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     EDIT PROFILE — sectioned cards
+══════════════════════════════════════ -->
+<div id="page-edit-profile" class="page">
+  <div class="inner-topbar">
+    <button class="icon-btn" onclick="LB.goBack()"><i class="fa-solid fa-xmark"></i></button>
+    <span class="inner-title">Edit Profile</span>
+    <button class="btn-primary-sm" onclick="LB.saveProfile()">Save</button>
+  </div>
+  <div class="scroll-area ep-body">
+    <div class="ep-av-center" onclick="document.getElementById('ep-pic').click()">
+      <img id="ep-avatar" class="ep-av-img" src="" alt=""/>
+      <div class="ep-av-ov"><i class="fa-solid fa-camera"></i><span>Change</span></div>
+      <input id="ep-pic" type="file" accept="image/*" style="display:none" onchange="LB.updateAvatar(event)"/>
+    </div>
+
+    <div class="card ep-card">
+      <p class="card-label"><i class="fa-solid fa-user-pen"></i> Profile Info</p>
+      <div class="ep-fields">
+        <div class="fg">
+          <label class="fl">Full Name</label>
+          <div class="fw"><i class="fa-solid fa-user fi"></i><input id="ep-name" class="fin" type="text" placeholder="Display name"/></div>
+        </div>
+        <div class="fg">
+          <label class="fl">Username</label>
+          <div class="fw"><i class="fa-solid fa-at fi"></i>
+            <input id="ep-username" class="fin" type="text" autocomplete="off" spellcheck="false"
+                   oninput="LB.liveCheckUN(this,'ep-un-icon','ep-un-hint',true)"/>
+            <span id="ep-un-icon" class="fcheck"></span>
+          </div>
+          <p id="ep-un-hint" class="fhint-msg"></p>
+        </div>
+        <div class="fg">
+          <label class="fl">Bio</label>
+          <div class="fw fw-ta"><i class="fa-solid fa-pen fi" style="top:13px"></i>
+            <textarea id="ep-bio" class="fin fta" placeholder="Tell your story…" rows="3" maxlength="150"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card ep-card">
+      <p class="card-label"><i class="fa-solid fa-address-card"></i> Contact Info</p>
+      <div class="ep-fields">
+        <div class="fg">
+          <label class="fl">Email</label>
+          <div class="fw"><i class="fa-solid fa-envelope fi"></i><input id="ep-email" class="fin" type="email" placeholder="Email address"/></div>
+        </div>
+        <div class="fg">
+          <label class="fl">Phone</label>
+          <div class="fw"><i class="fa-solid fa-phone fi"></i><input id="ep-phone" class="fin" type="tel" placeholder="Phone number"/></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card ep-card">
+      <p class="card-label"><i class="fa-solid fa-shield-halved"></i> Security</p>
+      <div class="ep-fields">
+        <div class="fg">
+          <label class="fl">New Password <small class="fh">(blank = keep current)</small></label>
+          <div class="fw"><i class="fa-solid fa-lock fi"></i>
+            <input id="ep-password" class="fin" type="password" placeholder="New password"/>
+            <button class="feye" onclick="LB.toggleEye('ep-password',this)" tabindex="-1"><i class="fa-solid fa-eye"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p id="ep-err" class="ferr hidden"></p>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     VIEW OTHER PROFILE — card layout
+══════════════════════════════════════ -->
+<div id="page-view-profile" class="page">
+  <div class="inner-topbar">
+    <button class="icon-btn" onclick="LB.goBack()"><i class="fa-solid fa-arrow-left"></i></button>
+    <span id="vp-hdr-username" class="inner-title"></span>
+    <button class="icon-btn" onclick="LB.vpMore()"><i class="fa-solid fa-ellipsis"></i></button>
+  </div>
+  <div class="scroll-area">
+
+    <div class="profile-card">
+      <div class="pp-hero">
+        <div class="pp-av-wrap no-edit" onclick="LB.vpViewStoryBtn()">
+          <img id="vp-avatar" class="pp-av-img" src="" alt=""/>
+          <div id="vp-story-ring" class="vp-story-ring hidden"></div>
+        </div>
+        <div class="pp-stats">
+          <div class="pp-stat-item"><span id="vp-stat-posts"   class="pp-stat-num">0</span><span class="pp-stat-lbl">Posts</span></div>
+          <div class="pp-stat-item"><span id="vp-stat-friends" class="pp-stat-num">0</span><span class="pp-stat-lbl">Friends</span></div>
+          <div class="pp-stat-item"><span id="vp-stat-mutual"  class="pp-stat-num">0</span><span class="pp-stat-lbl">Mutual</span></div>
+        </div>
+      </div>
+      <div class="pp-bio-block">
+        <div class="pp-name-row">
+          <span id="vp-fullname"   class="pp-fullname"></span>
+          <span id="vp-verified" class="verified-badge hidden">
+            <svg viewBox="0 0 24 24" width="15" height="15" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L14.5 4.5L18 3.5L18.5 7L22 8.5L20.5 12L22 15.5L18.5 17L18 20.5L14.5 19.5L12 22L9.5 19.5L6 20.5L5.5 17L2 15.5L3.5 12L2 8.5L5.5 7L6 3.5L9.5 4.5Z" fill="#0095F6"/>
+              <path d="M8.5 12.4L10.8 14.7L15.5 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+          </span>
+        </div>
+        <p id="vp-username-sub" class="pp-usub"></p>
+        <p id="vp-bio-text"     class="pp-bio"></p>
+        <div class="vp-act-row">
+          <button id="vp-friend-btn" class="btn-primary vp-friend-btn" onclick="LB.toggleFriendAction()">
+            <i class="fa-solid fa-user-plus"></i> Add Friend
+          </button>
+          <button id="vp-msg-btn" class="btn-outline-icon hidden" onclick="LB.openDMfromProfile()">
+            <i class="fa-solid fa-comment"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="vp-locked" class="posts-locked">
+      <div class="lock-icon-wrap"><i class="fa-solid fa-lock"></i></div>
+      <h3>Private Account</h3>
+      <p>Add <strong id="vp-locked-name"></strong> to see their posts.</p>
+    </div>
+    <div class="post-grid hidden" id="vp-grid"></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     MESSAGES
+══════════════════════════════════════ -->
+<div id="page-messages" class="page">
+  <div class="inner-topbar">
+    <button class="icon-btn" onclick="LB.goBack()"><i class="fa-solid fa-arrow-left"></i></button>
+    <span class="inner-title">Messages</span>
+    <button class="icon-btn" onclick="LB.newMessage()"><i class="fa-solid fa-pen-to-square"></i></button>
+  </div>
+  <div class="scroll-area" id="dm-list">
+    <div id="dm-empty" class="empty-box">
+      <div class="empty-planet"><i class="fa-solid fa-comments"></i></div>
+      <h3>No messages yet</h3>
+      <p>Message a friend to start chatting</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     DM CHAT — with reactions, voice preview
+══════════════════════════════════════ -->
+<div id="page-dm-chat" class="page">
+  <div class="chat-topbar">
+    <button class="icon-btn" onclick="LB.goBack()"><i class="fa-solid fa-arrow-left"></i></button>
+    <div class="chat-hdr-user" onclick="LB.openPartnerProfile()">
+      <div class="chat-pav-wrap">
+        <img id="chat-pav" class="chat-pav" src="" alt=""/>
+        <span id="chat-online-dot" class="chat-online-dot hidden"></span>
+      </div>
+      <div>
+        <p id="chat-pname" class="chat-pname"></p>
+        <span id="chat-pstatus" class="chat-pstatus">Last seen recently</span>
+      </div>
+    </div>
+    <button class="icon-btn" onclick="LB.toastMsg('Calls coming soon')"><i class="fa-solid fa-phone"></i></button>
+  </div>
+
+  <div class="chat-msgs" id="chat-msgs"></div>
+
+  <!-- Normal input bar -->
+  <div class="chat-input-bar" id="chat-input-bar">
+    <label class="icon-btn" for="chat-img-inp"><i class="fa-solid fa-image"></i></label>
+    <input id="chat-img-inp" type="file" accept="image/*" style="display:none" onchange="LB.sendChatPhoto(event)"/>
+    <input id="chat-text" class="chat-textfield" type="text" placeholder="Message…"
+           autocomplete="off"
+           oninput="LB.onTyping?.()"
+           onkeydown="if(event.key==='Enter')LB.sendMessage()"/>
+    <button class="voice-btn" id="voice-rec-btn"
+            onmousedown="LB.startVoice?.()"
+            ontouchstart="LB.startVoice?.();event.preventDefault();"
+            onmouseup="LB.stopVoice?.()"
+            ontouchend="LB.stopVoice?.();event.preventDefault();"
+            title="Hold to record">
+      <i class="fa-solid fa-microphone"></i>
+    </button>
+    <button class="send-btn" onclick="LB.sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+  </div>
+
+  <!-- Voice preview bar (shown after recording, before sending) -->
+  <div class="voice-preview-bar hidden" id="voice-preview-bar">
+    <button class="vp-discard-btn" onclick="LB.discardVoice()"><i class="fa-solid fa-trash"></i></button>
+    <button class="vp-play-btn" id="vp-preview-play" onclick="LB.toggleVoicePreview()"><i class="fa-solid fa-play"></i></button>
+    <div class="vp-preview-wave" id="vp-preview-wave"></div>
+    <span class="vp-preview-dur" id="vp-preview-dur">0:00</span>
+    <button class="vp-send-btn" onclick="LB.sendVoicePreview()"><i class="fa-solid fa-paper-plane"></i></button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     BOTTOM NAV — clip-selection indicator
+══════════════════════════════════════ -->
+<nav id="bottom-nav" class="bottom-nav hidden">
+  <div class="bnav-indicator" id="bnav-indicator"></div>
+  <button class="bnav-btn active" id="bnav-home" onclick="LB.navTo('page-home')">
+    <i class="fa-solid fa-house"></i>
+  </button>
+  <button class="bnav-btn" id="bnav-search" onclick="LB.navTo('page-search')">
+    <i class="fa-solid fa-magnifying-glass"></i>
+  </button>
+  <button class="bnav-create" onclick="LB.openCreatePost()">
+    <i class="fa-solid fa-plus"></i>
+  </button>
+  <button class="bnav-btn" id="bnav-notif" onclick="LB.navTo('page-notifications')">
+    <i class="fa-solid fa-heart"></i>
+    <span id="nav-notif-dot" class="nav-dot hidden"></span>
+  </button>
+  <button class="bnav-btn bnav-av-btn" id="bnav-profile" onclick="LB.navTo('page-profile')">
+    <img id="nav-av" class="nav-av" src="" alt=""/>
+  </button>
+</nav>
+
+
+<!-- ══════════════════════════════════════
+     MODAL: POST VIEWER — dynamic image size
+══════════════════════════════════════ -->
+<div id="modal-post" class="overlay hidden" onclick="LB.closeModal('modal-post')">
+  <div class="post-viewer" onclick="event.stopPropagation()">
+    <div class="pv-head">
+      <div class="pv-user" onclick="LB.pvOpenAuthor()">
+        <img id="pv-av" class="pv-av" src="" alt=""/>
+        <div>
+          <div class="pv-uname-row">
+            <p id="pv-uname" class="pv-uname"></p>
+            <span id="pv-verified" class="verified-badge hidden">
+              <svg viewBox="0 0 24 24" width="14" height="14" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L14.5 4.5L18 3.5L18.5 7L22 8.5L20.5 12L22 15.5L18.5 17L18 20.5L14.5 19.5L12 22L9.5 19.5L6 20.5L5.5 17L2 15.5L3.5 12L2 8.5L5.5 7L6 3.5L9.5 4.5Z" fill="#0095F6"/>
+                <path d="M8.5 12.4L10.8 14.7L15.5 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+            </span>
+          </div>
+          <span id="pv-time" class="pv-sublabel"></span>
+        </div>
+      </div>
+      <button class="icon-btn" onclick="LB.postMoreMenu()"><i class="fa-solid fa-ellipsis"></i></button>
+    </div>
+
+    <div class="pv-img-wrap" id="pv-img-wrap">
+      <img id="pv-img" class="pv-img" src="" alt=""
+           onload="LB.fitPostImage?.(this)"
+           ondblclick="LB.pvDoubleLike()" onclick="LB.openLightbox(this.src)"/>
+      <div id="pv-mood-tag" class="pv-mood-tag"></div>
+      <div id="pv-heart-anim" class="pv-heart-anim hidden"><i class="fa-solid fa-heart"></i></div>
+    </div>
+
+    <div class="pv-footer">
+      <div class="pv-actions">
+        <div class="pv-left-acts">
+          <button class="pv-btn" id="pv-like-btn" onclick="LB.pvToggleLike()">
+            <i class="fa-regular fa-heart"></i>
+          </button>
+          <button class="pv-btn" onclick="LB.openComments()">
+            <i class="fa-regular fa-comment"></i>
+          </button>
+          <button class="pv-btn" onclick="LB.openShareSheet()">
+            <i class="fa-regular fa-paper-plane"></i>
+          </button>
+        </div>
+        <button class="pv-btn" id="pv-save-btn" onclick="LB.pvToggleSave()">
+          <i class="fa-regular fa-bookmark"></i>
+        </button>
+      </div>
+      <div class="pv-meta">
+        <p id="pv-likes-count" class="pv-lcount"></p>
+        <p id="pv-caption"     class="pv-caption"></p>
+        <p id="pv-mood"        class="pv-mood-line"></p>
+        <button class="pv-view-cmts" onclick="LB.openComments()" id="pv-view-cmts-btn"></button>
+        <p id="pv-loc"         class="pv-sublabel" style="margin-top:3px"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     MODAL: COMMENTS
+══════════════════════════════════════ -->
+<div id="modal-comments" class="overlay hidden" onclick="LB.closeModal('modal-comments')">
+  <div class="comments-sheet" onclick="event.stopPropagation()">
+    <div class="sheet-pill"></div>
+    <div class="comments-header">
+      <span class="comments-title">Comments</span>
+      <button class="icon-btn" onclick="LB.closeModal('modal-comments')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="comments-list" id="comments-list"></div>
+    <div class="comments-input-row">
+      <img id="cmt-my-av" class="cmt-my-av" src="" alt=""/>
+      <div class="cmt-input-wrap">
+        <input id="cmt-text-input" class="cmt-field" type="text"
+               placeholder="Add a comment…" autocomplete="off"
+               onkeydown="if(event.key==='Enter')LB.submitComment()"/>
+        <button class="cmt-post-btn" onclick="LB.submitComment()">Post</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     MODAL: SHARE TO (Instagram style)
+══════════════════════════════════════ -->
+<div id="modal-share" class="overlay hidden" onclick="LB.closeModal('modal-share')">
+  <div class="drawer share-drawer" onclick="event.stopPropagation()">
+    <div class="sheet-pill"></div>
+    <p class="drawer-title">Share Post</p>
+    <div id="share-friends-list" class="share-friends-list"></div>
+    <div class="share-footer">
+      <span id="share-count" class="share-count">Select friends</span>
+      <button class="btn-primary" id="share-send-btn" onclick="LB.sendShare()" disabled>Send</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     MODAL: STORY VIEWER
+══════════════════════════════════════ -->
+<div id="modal-story" class="story-overlay hidden">
+  <div class="sv-prog-bar" id="sv-prog-bar"></div>
+  <div class="sv-header">
+    <div class="sv-user">
+      <img id="sv-av" class="sv-av" src="" alt=""/>
+      <div><p id="sv-uname" class="sv-uname"></p><span id="sv-time" class="sv-time"></span></div>
+    </div>
+    <div class="sv-header-actions">
+      <button id="sv-delete-btn" class="sv-action-btn hidden" onclick="LB.deleteStory()" title="Delete story">
+        <i class="fa-solid fa-trash"></i>
+      </button>
+      <button class="sv-close" onclick="LB.closeStory()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+  </div>
+  <div class="sv-img-wrap">
+    <img id="sv-img" class="sv-img" src="" alt=""/>
+    <p id="sv-caption" class="sv-caption"></p>
+  </div>
+  <div class="sv-tap-left"  onclick="LB.prevStory()"></div>
+  <div class="sv-tap-right" onclick="LB.nextStory()"></div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     MODAL: SETTINGS DRAWER
+══════════════════════════════════════ -->
+<div id="modal-settings" class="overlay hidden" onclick="LB.closeModal('modal-settings')">
+  <div class="drawer" onclick="event.stopPropagation()">
+    <div class="sheet-pill"></div>
+    <div class="drawer-profile-peek">
+      <img id="settings-av" class="settings-av" src="" alt=""/>
+      <div>
+        <p id="settings-name"  class="settings-name"></p>
+        <p id="settings-uname" class="settings-uname"></p>
+      </div>
+    </div>
+    <div class="drawer-list">
+      <button class="ditem" onclick="LB.closeModal('modal-settings');LB.goTo('page-edit-profile')">
+        <i class="fa-solid fa-user-pen"></i> Edit Profile
+      </button>
+      <button class="ditem" onclick="LB.closeModal('modal-settings');LB.navTo('page-messages')">
+        <i class="fa-solid fa-comments"></i> Messages
+      </button>
+      <div class="ditem dtoggle">
+        <span><i class="fa-solid fa-moon"></i> Dark Mode</span>
+        <label class="tswitch"><input type="checkbox" id="tog-dark" onchange="LB.toggleDark(this.checked)"/><span class="ttrack"></span></label>
+      </div>
+      <div class="ditem dtoggle">
+        <span><i class="fa-solid fa-volume-high"></i> Sounds</span>
+        <label class="tswitch"><input type="checkbox" id="tog-sound" onchange="LB.toggleSound(this.checked)"/><span class="ttrack"></span></label>
+      </div>
+      <button class="ditem danger" onclick="LB.confirmLogout()">
+        <i class="fa-solid fa-right-from-bracket"></i> Log Out
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     MODAL: ACTION SHEET (generic)
+══════════════════════════════════════ -->
+<div id="modal-sheet" class="overlay hidden" onclick="LB.closeModal('modal-sheet')">
+  <div class="drawer" onclick="event.stopPropagation()">
+    <div class="sheet-pill"></div>
+    <div id="sheet-body" class="drawer-list"></div>
+    <button class="sheet-cancel" onclick="LB.closeModal('modal-sheet')">Cancel</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     MODAL: CONFIRM
+══════════════════════════════════════ -->
+<div id="modal-confirm" class="overlay hidden">
+  <div class="confirm-card" onclick="event.stopPropagation()">
+    <div class="confirm-ico-wrap"><i id="confirm-icon" class="fa-solid fa-triangle-exclamation"></i></div>
+    <h3 id="confirm-title">Confirm</h3>
+    <p  id="confirm-msg"></p>
+    <div class="confirm-btns">
+      <button class="btn-ghost"   onclick="LB.closeModal('modal-confirm')">Cancel</button>
+      <button class="btn-danger"  id="confirm-ok">Confirm</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     MODAL: LIGHTBOX
+══════════════════════════════════════ -->
+<div id="modal-lightbox" class="lightbox hidden" onclick="LB.closeModal('modal-lightbox')">
+  <button class="lb-close"><i class="fa-solid fa-xmark"></i></button>
+  <img id="lb-img" class="lb-img" src="" alt=""/>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     MODAL: LOCATION PICKER
+══════════════════════════════════════ -->
+<div id="modal-loc" class="overlay hidden" onclick="LB.closeModal('modal-loc')">
+  <div class="drawer" onclick="event.stopPropagation()">
+    <div class="sheet-pill"></div>
+    <p class="drawer-title">Add Location</p>
+    <div class="fw"><i class="fa-solid fa-location-dot fi"></i>
+      <input id="loc-input" class="fin" type="text" placeholder="City, Country…"/>
+    </div>
+    <div class="loc-quick">
+      <button class="mchip" onclick="LB.setLoc('☕ Coffee Shop')">☕ Coffee</button>
+      <button class="mchip" onclick="LB.setLoc('🏠 Home')">🏠 Home</button>
+      <button class="mchip" onclick="LB.setLoc('🌅 Beach')">🌅 Beach</button>
+      <button class="mchip" onclick="LB.setLoc('🪐 Somewhere Cosmic')">🪐 Cosmic</button>
+      <button class="mchip" onclick="LB.setLoc('✈️ Traveling')">✈️ Traveling</button>
+    </div>
+    <button class="btn-primary btn-full" onclick="LB.confirmLoc()">Add Location</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     MODAL: ADD STORY
+══════════════════════════════════════ -->
+<div id="modal-add-story" class="overlay hidden" onclick="LB.closeModal('modal-add-story')">
+  <div class="drawer" onclick="event.stopPropagation()">
+    <div class="sheet-pill"></div>
+    <p class="drawer-title">Add to Your Story</p>
+    <div class="story-pick-zone" onclick="document.getElementById('story-file-inp').click()">
+      <input id="story-file-inp" type="file" accept="image/*" style="display:none" onchange="LB.storyPreview(event)"/>
+      <img id="story-prev-img" class="story-prev-img hidden" src="" alt=""/>
+      <div id="story-pick-ph" class="story-pick-ph"><i class="fa-solid fa-camera-retro"></i><p>Tap to choose a photo</p></div>
+    </div>
+    <div class="fg" style="margin-top:12px">
+      <div class="fw"><i class="fa-solid fa-pen fi"></i>
+        <input id="story-cap-inp" class="fin" type="text" placeholder="Caption (optional)…"/>
+      </div>
+    </div>
+    <button class="btn-primary btn-full" onclick="LB.submitStory()">Post Story</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     MODAL: FORGOT PASSWORD
+══════════════════════════════════════ -->
+<div id="modal-forgot" class="overlay hidden" onclick="LB.closeModal('modal-forgot')">
+  <div class="confirm-card" onclick="event.stopPropagation()">
+    <div class="confirm-ico-wrap" style="background:rgba(124,92,252,0.12);border-color:rgba(124,92,252,0.35)">
+      <i class="fa-solid fa-key" style="color:var(--accent)"></i>
+    </div>
+    <h3>Forgot Password?</h3>
+    <p>Enter your username to recover your account.</p>
+    <div class="fg" style="width:100%;margin-top:8px">
+      <div class="fw"><i class="fa-solid fa-at fi"></i>
+        <input id="forgot-user-input" class="fin" type="text" placeholder="your_username"/>
+      </div>
+    </div>
+    <p id="forgot-result" class="forgot-result hidden"></p>
+    <div class="confirm-btns">
+      <button class="btn-ghost"   onclick="LB.closeModal('modal-forgot')">Cancel</button>
+      <button class="btn-primary" onclick="LB.recoverPassword()">Recover</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     MODAL: FRIENDS LIST
+══════════════════════════════════════ -->
+<div id="modal-friends" class="overlay hidden" onclick="LB.closeModal('modal-friends')">
+  <div class="drawer" onclick="event.stopPropagation()">
+    <div class="sheet-pill"></div>
+    <p class="drawer-title">Friends</p>
+    <div id="friends-list-body" style="max-height:60dvh;overflow-y:auto;scrollbar-width:none;"></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     REACTION PICKER (floating popup)
+══════════════════════════════════════ -->
+<div id="reaction-picker" class="reaction-picker hidden">
+  <button class="react-emoji" data-r="❤️">❤️</button>
+  <button class="react-emoji" data-r="😂">😂</button>
+  <button class="react-emoji" data-r="😮">😮</button>
+  <button class="react-emoji" data-r="😢">😢</button>
+  <button class="react-emoji" data-r="👍">👍</button>
+  <button class="react-emoji" data-r="🙏">🙏</button>
+</div>
+
+
+<!-- TOAST -->
+<div id="toast" class="toast hidden">
+  <i id="toast-icon" class="fa-solid fa-circle-check"></i>
+  <span id="toast-msg"></span>
+</div>
+
+</div><!-- /.app-shell -->
+<script src="script.js"></script>
+<script src="script_part2.js"></script>
+</body>
+</html>
